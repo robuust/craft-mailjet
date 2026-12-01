@@ -94,9 +94,9 @@ class MailjetAdapter extends BaseTransportAdapter
     public function defineTransport(): array|\Symfony\Component\Mailer\Transport\AbstractTransport
     {
         return new MailjetApiTransport(
-            App::parseEnv($this->apiKey),
-            App::parseEnv($this->apiSecret),
-            sandbox: App::parseBooleanEnv($this->useSandboxMode)
+            (string)App::parseEnv($this->apiKey),
+            (string)App::parseEnv($this->apiSecret),
+            sandbox: App::parseBooleanEnv($this->useSandboxMode) ?? false
         );
     }
 }
